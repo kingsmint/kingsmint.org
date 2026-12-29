@@ -1,0 +1,11 @@
+[project]
+name = "kingsmint-website"
+version = "0"
+description = "The website kingsmint.org"
+requires-python = ">=3.13"
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false

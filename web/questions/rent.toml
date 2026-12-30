@@ -1,3 +1,4 @@
+sample = "&amp;sample=full" # the demo that has a rented flat
 order = 6
 calculator = '<kingsmint-sum question="rent"></kingsmint-sum>'
 script = "sum.js"

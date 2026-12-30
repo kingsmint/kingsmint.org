@@ -1,4 +1,4 @@
-"""Writes the pages of the questions on kingsmint.org into docs/, and their cards into the two main pages.
+"""Writes the pages of the questions on kingsmint.org into docs/, and the links to them into the two main pages.
 
     uv run python web/build.py
 
@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 DOCS = HERE.parent / "docs"
 SITE = "https://kingsmint.org/"
 LANGUAGES = ("en", "sk")
-ON_MAIN_PAGE = 3  # questions with a picture there, the others are links under them
+ON_MAIN_PAGE = "reserve"  # its calculator is there, the others are links under it
 
 
 def pages() -> dict[Path, str]:
@@ -59,7 +59,7 @@ def pages() -> dict[Path, str]:
             videos = card.substitute(text["videos_card"], href=f"../{text['videos']}/", root=root, lang=lang)
             rest = [n for n in questions if n != name and n not in q["related"]]
             out[DOCS / text["home"] / q[lang]["slug"] / "index.html"] = template.substitute(
-                {**text, **q, **q[lang]}, lang=lang, root=root, title=title(name), languages=languages, poster=q["en"]["slug"],
+                {"sample": "", **text, **q, **q[lang]}, lang=lang, root=root, title=title(name), languages=languages, poster=q["en"]["slug"],
                 url=urls[lang], url_sk=urls["sk"], url_en=urls["en"],
                 answers=answers(q[lang]["answers"]), then=then(q[lang].get("then")),
                 list="\n".join(f"        <li><b>{a}</b> {b}</li>" for a, b in q[lang]["list"]),
@@ -67,7 +67,7 @@ def pages() -> dict[Path, str]:
 
         main = DOCS / text["home"] / "index.html"
         names = list(questions)
-        block = "\n".join(['    <div class="films">', *cards(names[:ON_MAIN_PAGE], "", up), "    </div>", others(names[ON_MAIN_PAGE:], "")])
+        block = others([n for n in names if n != ON_MAIN_PAGE], "")
         before, rest = main.read_text("utf-8").split("    <!-- questions: web/build.py -->\n")
         after = rest.split("    <!-- /questions -->\n")[1]
         out[main] = f"{before}    <!-- questions: web/build.py -->\n{block}\n    <!-- /questions -->\n{after}"

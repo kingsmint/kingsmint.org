@@ -23,7 +23,7 @@
 <div class="hero">
   <nav class="top">
     <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32">Kingsmint</a>
-    <span class="menu"><a href="#work-it-out">Questions</a><a href="#questions">Videos</a><a href="guides/">Guides</a><a href="#how">How it works</a><a href="#price">Price</a><a href="#download">Download</a></span>
+    <span class="menu"><a href="#work-it-out">Questions</a><a href="guides/">Guides</a><a href="#how">How it works</a><a href="#download">Price and download</a></span>
     <span class="lang" role="group" aria-label="Language"><span>EN</span><a href="sk/" lang="sk" hreflang="sk">SK</a></span>
   </nav>
   <header>
@@ -31,8 +31,10 @@
       <h1>See where <em>your money</em> goes.</h1>
       <p class="lead">Add your bank statements. Kingsmint turns them into an overview: what you spend, what you own and how long it lasts.</p>
       <div class="buttons">
-        <a class="button" id="get" href="#download">Download for free</a>
-        <a class="button secondary" href="https://demo.kingsmint.app/?lang=en">Try it in the browser</a>
+        <a class="button computer" id="get" href="#download">Download for free</a>
+        <a class="button secondary computer" href="https://demo.kingsmint.app/?lang=en">Try it in the browser</a>
+        <a class="button phone" href="https://demo.kingsmint.app/?lang=en">Try it in the browser</a>
+        <a class="button secondary phone" href="#download">Download on a computer</a>
       </div>
       <p class="note">Mac, Windows and Linux. No sign-up.</p>
     </div>
@@ -43,14 +45,12 @@
   <section id="work-it-out">
     <h2>Work it out right here</h2>
     <p>A few numbers are enough. Nothing to download, and nothing is sent anywhere.</p>
+    <h3>How long can you live without income?</h3>
+    <kingsmint-horizon question="reserve"></kingsmint-horizon>
+    <p><a class="button secondary" href="without-income/">An example, a video and common mistakes</a></p>
     <!-- questions: web/build.py -->
-    <div class="films">
-      <a class="film" href="without-income/"><span class="cover"><img src="img/films/en/rok-volna.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>How long can you live without income?</h3><p>Enter your savings and spending and see how many months they last.</p><b>Work it out</b></span></a>
-      <a class="film" href="work-if-you-want/"><span class="cover"><img src="img/films/en/pracovat-len-ked-chces.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>When will you work only if you want to?</h3><p>Move your monthly savings and see which year it could be.</p><b>Work it out</b></span></a>
-      <a class="film" href="mortgage-interest/"><span class="cover"><img src="img/films/en/uroky-v-splatke.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>How much of a mortgage payment is interest?</h3><p>Enter the debt, the rate and the payment and see how much goes to the bank.</p><b>Work it out</b></span></a>
-    </div>
     <p class="more">You can work these out too:</p>
-    <p class="topics"><a href="holiday-savings/">How much should you save for a holiday?</a><a href="home-equity/">How much of your home is yours already?</a><a href="rent-profit/">How much of the rent is left for you?</a><a href="investment-return/">What do your investments earn in a year?</a></p>
+    <p class="topics"><a href="work-if-you-want/">When will you work only if you want to?</a><a href="mortgage-interest/">How much of a mortgage payment is interest?</a><a href="holiday-savings/">How much should you save for a holiday?</a><a href="home-equity/">How much of your home is yours already?</a><a href="rent-profit/">How much of the rent is left for you?</a><a href="investment-return/">What do your investments earn in a year?</a></p>
     <!-- /questions -->
   </section>
 
@@ -67,30 +67,10 @@
   </section>
 
   <section>
-    <h2>All your money on three screens</h2>
     <div class="screen">
-      <div><p class="kicker">Overview</p><h3>Was this a normal month?</h3><p>Each category shows what you usually spend. You notice at once what is different.</p></div>
+      <div><h2>Was this a normal month?</h2><p>Each category shows what you usually spend. You notice at once what is different.</p></div>
       <img src="img/overview-en.webp" width="1800" height="1125" alt="A month: net worth, cash flow, savings rate, runway and expenses by category" loading="lazy">
     </div>
-    <div class="screen">
-      <div><p class="kicker">Net worth</p><h3>How much do I have in total?</h3><p>Accounts, investments, home, car, loans and the mortgage. Each month you see why the sum changed.</p></div>
-      <img src="img/wealth-en.webp" width="1800" height="1125" alt="Net worth by month, money, investments and property" loading="lazy">
-    </div>
-    <div class="screen">
-      <div><p class="kicker">Plan</p><h3>When will I work only if I want to?</h3><p>The estimate starts from what you really spend. Move the savings or the return and see what changes.</p></div>
-      <img src="img/plan-en.webp" width="1800" height="1125" alt="A plan of financial independence with sliders for spending, savings, return and inflation" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <h2>How long can you live without income?</h2>
-    <p>Try it right here. Nothing is sent anywhere.</p>
-    <kingsmint-horizon question="reserve"></kingsmint-horizon>
-    <p><a class="button secondary" href="without-income/">An example, a video and common mistakes</a></p>
-    <h2>When could you stop earning?</h2>
-    <p>If you save and invest a part of your money, one day it can be enough on its own.</p>
-    <kingsmint-horizon question="independence"></kingsmint-horizon>
-    <p><a class="button secondary" href="work-if-you-want/">An example, a video and common mistakes</a></p>
   </section>
 
   <section id="how">
@@ -110,21 +90,25 @@
       <figure class="slip"><dl><div><dt>At the start of the month</dt><dd>€1,200</dd></div><div><dt>Came in</dt><dd>+ €3,000</dd></div><div><dt>Went out</dt><dd>− €2,800</dd></div><div class="sum"><dt>Should be left</dt><dd>€1,400</dd></div><div><dt>On the bank’s statement</dt><dd>€1,400</dd></div></dl><figcaption class="ok">It adds up, nothing is missing</figcaption></figure>
     </div>
     <div class="proof">
-      <div><h3>What did I really spend?</h3><p>€2,800 left the account. But €1,000 of it you only moved to savings, and it is still yours.</p><p>Kingsmint knows your own account by its number and does not count the transfer as spending.</p></div>
-      <figure class="bars"><p>When savings count as spending</p><div class="bar" style="--w:100%"><b>€1,800</b><i>+ €1,000</i></div><p>Kingsmint</p><div class="bar" style="--w:64.3%"><b>€1,800</b></div><figcaption>Spending in the same month</figcaption></figure>
-    </div>
-    <div class="proof">
-      <div><h3>What if I make a mistake?</h3><p>You can undo a statement you added and a change you made. If you add the same statement again, no payment is there twice and your categories stay.</p></div>
-      <figure class="slip"><dl><div><dt>July statement added</dt><dd>38 payments</dd></div><div><dt>Undone</dt><dd>0 payments</dd></div><div><dt>Added again</dt><dd>38 payments</dd></div></dl><figcaption class="ok">Nothing is there twice</figcaption></figure>
-    </div>
-    <div class="proof">
       <div><h3>Who sees my statements?</h3><p>You do. The statements and the reports are on your device, and the app needs no internet to read them.</p><p>Data leaves it only for the services that you turn on yourself. <a href="privacy/">What exactly leaves</a></p></div>
       <figure class="where"><div class="in"><b>On your device</b><span>statements</span><span>payments</span><span>reports</span><span>plan</span></div><div class="out"><b>Leaves only if you turn it on</b><span>AI</span><span>your Claude on a Mac</span></div></figure>
     </div>
-    <div class="proof">
-      <div><h3>Can I get my data out?</h3><p>Yes. The app gives you one ZIP with tables for Excel and your statements.</p><p>It does not have a backup that it can load again yet, so keep your statements somewhere else too. You can load your history from them again, but not your categories and your own changes.</p></div>
-      <figure class="where"><div class="in"><b>In one ZIP file</b><span>tables for Excel</span><span>your statements</span></div><div class="out"><b>Statements do not bring back</b><span>categories</span><span>your own changes</span></div></figure>
-    </div>
+    <h3>More questions</h3>
+    <details>
+      <summary>What did I really spend?</summary>
+      <div class="proof"><div><p>€2,800 left the account. But €1,000 of it you only moved to savings, and it is still yours.</p><p>Kingsmint knows your own account by its number and does not count the transfer as spending.</p></div>
+      <figure class="bars"><p>When savings count as spending</p><div class="bar" style="--w:100%"><b>€1,800</b><i>+ €1,000</i></div><p>Kingsmint</p><div class="bar" style="--w:64.3%"><b>€1,800</b></div><figcaption>Spending in the same month</figcaption></figure></div>
+    </details>
+    <details>
+      <summary>What if I make a mistake?</summary>
+      <div class="proof"><div><p>You can undo a statement you added and a change you made. If you add the same statement again, no payment is there twice and your categories stay.</p></div>
+      <figure class="slip"><dl><div><dt>July statement added</dt><dd>38 payments</dd></div><div><dt>Undone</dt><dd>0 payments</dd></div><div><dt>Added again</dt><dd>38 payments</dd></div></dl><figcaption class="ok">Nothing is there twice</figcaption></figure></div>
+    </details>
+    <details>
+      <summary>Can I get my data out?</summary>
+      <div class="proof"><div><p>Yes. The app gives you one ZIP with tables for Excel and your statements.</p><p>It does not have a backup that it can load again yet, so keep your statements somewhere else too. You can load your history from them again, but not your categories and your own changes.</p></div>
+      <figure class="where"><div class="in"><b>In one ZIP file</b><span>tables for Excel</span><span>your statements</span></div><div class="out"><b>Statements do not bring back</b><span>categories</span><span>your own changes</span></div></figure></div>
+    </details>
   </section>
 
   <section class="two">
@@ -139,17 +123,10 @@
     </div>
   </section>
 
-  <section id="price">
-    <h2>Price</h2>
-    <div class="cards wide">
-      <div class="card"><h3>Free</h3><p class="price">€0</p><ul><li>statements, overviews, net worth and the plan</li><li>as many accounts and statements as you like</li><li>AI to try out</li><li>no sign-up</li></ul></div>
-      <div class="card"><h3>Subscription</h3><p class="price">In the making</p><ul><li>encrypted sync between your computer and phone</li><li>one shared ledger with your partner</li><li>more AI</li></ul></div>
-    </div>
-    <p class="note">Kingsmint does not replace the accounting your company must keep by law, and it gives no investment advice.</p>
-  </section>
-
   <section id="download">
-    <h2>Download</h2>
+    <h2>Price and download</h2>
+    <p class="price">Free, with no sign-up</p>
+    <p id="price">For €0 you get statements, overviews, net worth and the plan, for as many accounts as you like. AI is there to try out. A subscription is in the making: encrypted sync between your computer and phone, one shared ledger with your partner, and more AI.</p>
     <div class="cards">
       <div class="card" data-os="mac"><h3>Mac</h3><p>macOS, Apple silicon and Intel</p><a class="button" href="https://download.kingsmint.org/Kingsmint.dmg">Download .dmg</a></div>
       <div class="card" data-os="win"><h3>Windows</h3><p>Windows 10 and 11, 64-bit</p><a class="button" href="https://download.kingsmint.org/Kingsmint-Setup.exe">Download the installer</a></div>
@@ -157,9 +134,8 @@
     </div>
     <p class="note"><b>Windows:</b> the installer is not signed yet, so Windows shows a warning. Click “More info”, then “Run anyway”.</p>
     <p class="note"><b>Another Linux:</b> get the <a href="https://download.kingsmint.org/Kingsmint.tar.gz">.tar.gz archive</a>.</p>
-    <h3>iPhone and Android</h3>
-    <p>The phone app is being tested. Write to me and I will send you an invitation.</p>
-    <p><a class="button secondary" href="mailto:feedback@kingsmint.org?subject=Kingsmint%20on%20a%20phone">I want to test it</a></p>
+    <p class="note"><b>iPhone and Android:</b> the phone app is being tested. <a href="mailto:feedback@kingsmint.org?subject=Kingsmint%20on%20a%20phone">Write to me</a> and I will send you an invitation.</p>
+    <p class="note">Kingsmint does not replace the accounting your company must keep by law, and it gives no investment advice.</p>
   </section>
 
   <section>

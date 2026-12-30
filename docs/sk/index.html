@@ -23,7 +23,7 @@
 <div class="hero">
   <nav class="top">
     <a class="brand" href="./"><img src="../icon.svg" alt="" width="32" height="32">Kingsmint</a>
-    <span class="menu"><a href="#spocitaj">Otázky</a><a href="#otazky">Videá</a><a href="navody/">Návody</a><a href="#ako">Ako to funguje</a><a href="#cena">Cena</a><a href="#stiahnut">Stiahnuť</a></span>
+    <span class="menu"><a href="#spocitaj">Otázky</a><a href="navody/">Návody</a><a href="#ako">Ako to funguje</a><a href="#stiahnut">Cena a stiahnutie</a></span>
     <span class="lang" role="group" aria-label="Jazyk"><a href="../" lang="en" hreflang="en">EN</a><span>SK</span></span>
   </nav>
   <header>
@@ -31,8 +31,10 @@
       <h1>Uvidíš, kam idú <em>tvoje peniaze</em>.</h1>
       <p class="lead">Vlož bankové výpisy. Kingsmint z nich spraví prehľad: čo míňaš, čo vlastníš a na ako dlho ti to vystačí.</p>
       <div class="buttons">
-        <a class="button" id="get" href="#stiahnut">Stiahnuť zadarmo</a>
-        <a class="button secondary" href="https://demo.kingsmint.app/?lang=sk">Vyskúšať v prehliadači</a>
+        <a class="button computer" id="get" href="#stiahnut">Stiahnuť zadarmo</a>
+        <a class="button secondary computer" href="https://demo.kingsmint.app/?lang=sk">Vyskúšať v prehliadači</a>
+        <a class="button phone" href="https://demo.kingsmint.app/?lang=sk">Vyskúšať v prehliadači</a>
+        <a class="button secondary phone" href="#stiahnut">Stiahnuť do počítača</a>
       </div>
       <p class="note">Mac, Windows a Linux. Bez registrácie.</p>
     </div>
@@ -43,14 +45,12 @@
   <section id="spocitaj">
     <h2>Spočítaj si to hneď tu</h2>
     <p>Stačí pár čísel, nič nesťahuješ a nič sa nikam neposiela.</p>
+    <h3>Ako dlho vydržíš bez príjmu?</h3>
+    <kingsmint-horizon question="reserve"></kingsmint-horizon>
+    <p><a class="button secondary" href="bez-prijmu/">Príklad, video a časté chyby</a></p>
     <!-- questions: web/build.py -->
-    <div class="films">
-      <a class="film" href="bez-prijmu/"><span class="cover"><img src="../img/films/sk/rok-volna.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>Ako dlho vydržíš bez príjmu?</h3><p>Zadaj úspory a výdavky a uvidíš, na koľko mesiacov to vystačí.</p><b>Spočítať si to</b></span></a>
-      <a class="film" href="pracovat-len-ked-chces/"><span class="cover"><img src="../img/films/sk/pracovat-len-ked-chces.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>Kedy budeš pracovať, len keď chceš?</h3><p>Posuň mesačné úspory a uvidíš, v ktorom roku to môže byť.</p><b>Spočítať si to</b></span></a>
-      <a class="film" href="uroky-v-splatke/"><span class="cover"><img src="../img/films/sk/uroky-v-splatke.webp" width="640" height="800" alt="" loading="lazy"></span><span><h3>Koľko zo splátky hypotéky sú úroky?</h3><p>Zadaj dlh, úrok a splátku a uvidíš, koľko z nej ide banke.</p><b>Spočítať si to</b></span></a>
-    </div>
     <p class="more">Spočítať si môžeš aj toto:</p>
-    <p class="topics"><a href="kolko-odkladat-na-dovolenku/">Koľko si odkladať na dovolenku?</a><a href="kolko-z-bytu-je-tvoje/">Koľko z bytu je už tvoje?</a><a href="co-ostane-z-najmu/">Koľko ti ostane z nájmu?</a><a href="vynos-investicii/">Koľko ti zarábajú investície za rok?</a></p>
+    <p class="topics"><a href="pracovat-len-ked-chces/">Kedy budeš pracovať, len keď chceš?</a><a href="uroky-v-splatke/">Koľko zo splátky hypotéky sú úroky?</a><a href="kolko-odkladat-na-dovolenku/">Koľko si odkladať na dovolenku?</a><a href="kolko-z-bytu-je-tvoje/">Koľko z bytu je už tvoje?</a><a href="co-ostane-z-najmu/">Koľko ti ostane z nájmu?</a><a href="vynos-investicii/">Koľko ti zarábajú investície za rok?</a></p>
     <!-- /questions -->
   </section>
 
@@ -67,30 +67,10 @@
   </section>
 
   <section>
-    <h2>Celé peniaze na troch obrazovkách</h2>
     <div class="screen">
-      <div><p class="kicker">Prehľad</p><h3>Bol tento mesiac normálny?</h3><p>Pri každej kategórii vidíš, koľko míňaš zvyčajne. Čo vybočuje, si všimneš hneď.</p></div>
+      <div><h2>Bol tento mesiac normálny?</h2><p>Pri každej kategórii vidíš, koľko míňaš zvyčajne. Čo vybočuje, si všimneš hneď.</p></div>
       <img src="../img/overview-sk.webp" width="1800" height="1125" alt="Prehľad mesiaca: majetok, cash flow, miera úspor, rezerva a výdavky podľa kategórií" loading="lazy">
     </div>
-    <div class="screen">
-      <div><p class="kicker">Majetok</p><h3>Koľko mám všetkého spolu?</h3><p>Účty, investície, byt, auto, pôžičky aj hypotéka. Každý mesiac vidíš, prečo sa suma zmenila.</p></div>
-      <img src="../img/wealth-sk.webp" width="1800" height="1125" alt="Čistý majetok po mesiacoch, peniaze, investície a nehnuteľnosti" loading="lazy">
-    </div>
-    <div class="screen">
-      <div><p class="kicker">Plán</p><h3>Kedy budem pracovať, len keď chcem?</h3><p>Odhad počíta s tvojimi skutočnými výdavkami. Posuň úspory alebo výnos a uvidíš, čo to zmení.</p></div>
-      <img src="../img/plan-sk.webp" width="1800" height="1125" alt="Plán finančnej nezávislosti s posuvníkmi na výdavky, úspory, výnos a infláciu" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <h2>Ako dlho vydržíš bez príjmu?</h2>
-    <p>Vyskúšaj si to hneď tu. Nič sa nikam neposiela.</p>
-    <kingsmint-horizon question="reserve"></kingsmint-horizon>
-    <p><a class="button secondary" href="bez-prijmu/">Príklad, video a časté chyby</a></p>
-    <h2>Kedy budeš môcť prestať zarábať?</h2>
-    <p>Keď časť peňazí odkladáš a investuješ, raz ti môžu stačiť aj samy.</p>
-    <kingsmint-horizon question="independence"></kingsmint-horizon>
-    <p><a class="button secondary" href="pracovat-len-ked-chces/">Príklad, video a časté chyby</a></p>
   </section>
 
   <section id="ako">
@@ -110,21 +90,25 @@
       <figure class="slip"><dl><div><dt>Na začiatku mesiaca</dt><dd>1 200 €</dd></div><div><dt>Prišlo</dt><dd>+ 3 000 €</dd></div><div><dt>Odišlo</dt><dd>− 2 800 €</dd></div><div class="sum"><dt>Má ostať</dt><dd>1 400 €</dd></div><div><dt>Na výpise z banky</dt><dd>1 400 €</dd></div></dl><figcaption class="ok">Sedí, nič nechýba</figcaption></figure>
     </div>
     <div class="proof">
-      <div><h3>Koľko som naozaj minul?</h3><p>Z účtu odišlo 2 800 €. Z toho 1 000 € je však len presun na sporenie a tie sú stále tvoje.</p><p>Kingsmint spozná vlastný účet podľa jeho čísla a presun medzi výdavky neráta.</p></div>
-      <figure class="bars"><p>Keď sa sporenie počíta ako výdavok</p><div class="bar" style="--w:100%"><b>1 800 €</b><i>+ 1 000 €</i></div><p>Kingsmint</p><div class="bar" style="--w:64.3%"><b>1 800 €</b></div><figcaption>Výdavky za ten istý mesiac</figcaption></figure>
-    </div>
-    <div class="proof">
-      <div><h3>Čo ak sa pomýlim?</h3><p>Pridaný výpis aj svoju úpravu vieš vrátiť späť. Keď ten istý výpis pridáš znova, platby sa nezdvoja a tvoje kategórie ostanú.</p></div>
-      <figure class="slip"><dl><div><dt>Pridaný výpis za júl</dt><dd>38 platieb</dd></div><div><dt>Vrátený späť</dt><dd>0 platieb</dd></div><div><dt>Pridaný znova</dt><dd>38 platieb</dd></div></dl><figcaption class="ok">Nič tam nie je dvakrát</figcaption></figure>
-    </div>
-    <div class="proof">
       <div><h3>Kto vidí moje výpisy?</h3><p>Ty. Výpisy aj prehľady sú v tvojom zariadení a na ich čítanie appka nepotrebuje internet.</p><p>Von idú len údaje pre služby, ktoré si sám zapneš. <a href="sukromie/">Čo presne odchádza</a></p></div>
       <figure class="where"><div class="in"><b>V tvojom zariadení</b><span>výpisy</span><span>platby</span><span>prehľady</span><span>plán</span></div><div class="out"><b>Von, len keď to zapneš</b><span>AI</span><span>tvoj Claude na Macu</span></div></figure>
     </div>
-    <div class="proof">
-      <div><h3>Dostanem svoje údaje von?</h3><p>Áno. Appka ti dá jeden ZIP s tabuľkami pre Excel a s tvojimi výpismi.</p><p>Zálohu, ktorú by vedela načítať späť, ešte nemá. Výpisy si preto odlož aj inde. Históriu z nich načítaš znova, kategórie a ručné úpravy nie.</p></div>
-      <figure class="where"><div class="in"><b>V jednom ZIP súbore</b><span>tabuľky pre Excel</span><span>tvoje výpisy</span></div><div class="out"><b>Z výpisov sa nevráti</b><span>kategórie</span><span>ručné úpravy</span></div></figure>
-    </div>
+    <h3>Ďalšie otázky</h3>
+    <details>
+      <summary>Koľko som naozaj minul?</summary>
+      <div class="proof"><div><p>Z účtu odišlo 2 800 €. Z toho 1 000 € je však len presun na sporenie a tie sú stále tvoje.</p><p>Kingsmint spozná vlastný účet podľa jeho čísla a presun medzi výdavky neráta.</p></div>
+      <figure class="bars"><p>Keď sa sporenie počíta ako výdavok</p><div class="bar" style="--w:100%"><b>1 800 €</b><i>+ 1 000 €</i></div><p>Kingsmint</p><div class="bar" style="--w:64.3%"><b>1 800 €</b></div><figcaption>Výdavky za ten istý mesiac</figcaption></figure></div>
+    </details>
+    <details>
+      <summary>Čo ak sa pomýlim?</summary>
+      <div class="proof"><div><p>Pridaný výpis aj svoju úpravu vieš vrátiť späť. Keď ten istý výpis pridáš znova, platby sa nezdvoja a tvoje kategórie ostanú.</p></div>
+      <figure class="slip"><dl><div><dt>Pridaný výpis za júl</dt><dd>38 platieb</dd></div><div><dt>Vrátený späť</dt><dd>0 platieb</dd></div><div><dt>Pridaný znova</dt><dd>38 platieb</dd></div></dl><figcaption class="ok">Nič tam nie je dvakrát</figcaption></figure></div>
+    </details>
+    <details>
+      <summary>Dostanem svoje údaje von?</summary>
+      <div class="proof"><div><p>Áno. Appka ti dá jeden ZIP s tabuľkami pre Excel a s tvojimi výpismi.</p><p>Zálohu, ktorú by vedela načítať späť, ešte nemá. Výpisy si preto odlož aj inde. Históriu z nich načítaš znova, kategórie a ručné úpravy nie.</p></div>
+      <figure class="where"><div class="in"><b>V jednom ZIP súbore</b><span>tabuľky pre Excel</span><span>tvoje výpisy</span></div><div class="out"><b>Z výpisov sa nevráti</b><span>kategórie</span><span>ručné úpravy</span></div></figure></div>
+    </details>
   </section>
 
   <section class="two">
@@ -139,17 +123,10 @@
     </div>
   </section>
 
-  <section id="cena">
-    <h2>Cena</h2>
-    <div class="cards wide">
-      <div class="card"><h3>Zadarmo</h3><p class="price">0 €</p><ul><li>výpisy, prehľady, majetok a plán</li><li>koľko účtov a výpisov chceš</li><li>AI na vyskúšanie</li><li>bez registrácie</li></ul></div>
-      <div class="card"><h3>Predplatné</h3><p class="price">Pripravujem</p><ul><li>synchronizácia medzi počítačom a telefónom, šifrovaná</li><li>spoločná pokladnica s partnerom</li><li>viac AI</li></ul></div>
-    </div>
-    <p class="note">Kingsmint nenahrádza účtovníctvo, ktoré firma musí viesť zo zákona, a nedáva investičné rady.</p>
-  </section>
-
   <section id="stiahnut">
-    <h2>Stiahnuť</h2>
+    <h2>Cena a stiahnutie</h2>
+    <p class="price">Zadarmo a bez registrácie</p>
+    <p id="cena">Za 0 € máš výpisy, prehľady, majetok aj plán, pre koľko účtov chceš. AI je na vyskúšanie. Pripravujem predplatné so šifrovanou synchronizáciou medzi počítačom a telefónom, so spoločnou pokladnicou s partnerom a s viac AI.</p>
     <div class="cards">
       <div class="card" data-os="mac"><h3>Mac</h3><p>macOS, Apple aj Intel</p><a class="button" href="https://download.kingsmint.org/Kingsmint.dmg">Stiahnuť .dmg</a></div>
       <div class="card" data-os="win"><h3>Windows</h3><p>Windows 10 a 11, 64-bit</p><a class="button" href="https://download.kingsmint.org/Kingsmint-Setup.exe">Stiahnuť inštalátor</a></div>
@@ -157,9 +134,8 @@
     </div>
     <p class="note"><b>Windows:</b> inštalátor ešte nie je podpísaný, preto Windows ukáže varovanie. Klikni na „Ďalšie informácie“ a „Napriek tomu spustiť“.</p>
     <p class="note"><b>Iný Linux:</b> stiahni si <a href="https://download.kingsmint.org/Kingsmint.tar.gz">archív .tar.gz</a>.</p>
-    <h3>iPhone a Android</h3>
-    <p>Appka do telefónu je v skúšobnej prevádzke. Napíš mi a pošlem ti pozvánku.</p>
-    <p><a class="button secondary" href="mailto:feedback@kingsmint.org?subject=Kingsmint%20do%20telefónu">Chcem skúšobnú verziu</a></p>
+    <p class="note"><b>iPhone a Android:</b> appka do telefónu je v skúšobnej prevádzke. <a href="mailto:feedback@kingsmint.org?subject=Kingsmint%20do%20telefónu">Napíš mi</a> a pošlem ti pozvánku.</p>
+    <p class="note">Kingsmint nenahrádza účtovníctvo, ktoré firma musí viesť zo zákona, a nedáva investičné rady.</p>
   </section>
 
   <section>

@@ -17,6 +17,7 @@
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <script type="module" src="../horizon.js"></script>
+<script type="module" src="../tabs.js"></script>
 <script type="module" src="../films.js"></script>
 </head>
 <body>
@@ -45,12 +46,18 @@
   <section id="spocitaj">
     <h2>Spočítaj si to hneď tu</h2>
     <p>Stačí pár čísel, nič nesťahuješ a nič sa nikam neposiela.</p>
-    <h3>Ako dlho vydržíš bez príjmu?</h3>
-    <kingsmint-horizon question="reserve"></kingsmint-horizon>
-    <p><a class="button secondary" href="bez-prijmu/">Príklad, video a časté chyby</a></p>
+    <div class="tabs">
+      <a id="tab-reserve" href="bez-prijmu/" data-question="reserve" data-title="Ako dlho vydržíš bez príjmu?">Bez príjmu</a>
+      <a id="tab-independence" href="pracovat-len-ked-chces/" data-question="independence" data-title="Kedy budeš pracovať, len keď chceš?">Nezávislosť (FIRE)</a>
+    </div>
+    <div id="calculator">
+      <h3>Ako dlho vydržíš bez príjmu?</h3>
+      <kingsmint-horizon question="reserve"></kingsmint-horizon>
+      <p><a class="button secondary" href="bez-prijmu/">Príklad, video a časté chyby</a></p>
+    </div>
     <!-- questions: web/build.py -->
     <p class="more">Spočítať si môžeš aj toto:</p>
-    <p class="topics"><a href="pracovat-len-ked-chces/">Kedy budeš pracovať, len keď chceš?</a><a href="uroky-v-splatke/">Koľko zo splátky hypotéky sú úroky?</a><a href="kolko-odkladat-na-dovolenku/">Koľko si odkladať na dovolenku?</a><a href="kolko-z-bytu-je-tvoje/">Koľko z bytu je už tvoje?</a><a href="co-ostane-z-najmu/">Koľko ti ostane z nájmu?</a><a href="vynos-investicii/">Koľko ti zarábajú investície za rok?</a></p>
+    <p class="topics"><a href="uroky-v-splatke/">Koľko zo splátky hypotéky sú úroky?</a><a href="kolko-odkladat-na-dovolenku/">Koľko si odkladať na dovolenku?</a><a href="kolko-z-bytu-je-tvoje/">Koľko z bytu je už tvoje?</a><a href="co-ostane-z-najmu/">Koľko ti ostane z nájmu?</a><a href="vynos-investicii/">Koľko ti zarábajú investície za rok?</a></p>
     <!-- /questions -->
   </section>
 

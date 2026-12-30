@@ -120,6 +120,10 @@ section > p, section > table, kingsmint-horizon { max-width: 760px; }
 .film small::before { content: ""; display: inline-block; margin-right: 7px; border: solid transparent; border-width: 5px 0 5px 9px; border-left-color: currentColor; }
 .film b { display: inline-block; margin-top: 12px; color: var(--accent); font-size: 16px; }
 .film b::after { content: " →"; }
+.tabs { display: flex; gap: 4px; max-width: 760px; margin: 24px 0; border-bottom: 1px solid var(--line); }
+.tabs a { padding: 10px 14px; margin-bottom: -1px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; }
+.tabs a[aria-selected=true] { border-color: var(--accent); color: var(--fg); }
+#calculator > p { max-width: 760px; }
 .topics { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; }
 .topics a { padding: 8px 16px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); color: inherit; font-weight: 600; font-size: 16px; text-decoration: none; }
 .topics a:hover { border-color: var(--accent); }

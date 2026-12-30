@@ -17,6 +17,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="horizon.js"></script>
+<script type="module" src="tabs.js"></script>
 <script type="module" src="films.js"></script>
 </head>
 <body>
@@ -45,12 +46,18 @@
   <section id="work-it-out">
     <h2>Work it out right here</h2>
     <p>A few numbers are enough. Nothing to download, and nothing is sent anywhere.</p>
-    <h3>How long can you live without income?</h3>
-    <kingsmint-horizon question="reserve"></kingsmint-horizon>
-    <p><a class="button secondary" href="without-income/">An example, a video and common mistakes</a></p>
+    <div class="tabs">
+      <a id="tab-reserve" href="without-income/" data-question="reserve" data-title="How long can you live without income?">Without income</a>
+      <a id="tab-independence" href="work-if-you-want/" data-question="independence" data-title="When will you work only if you want to?">Independence (FIRE)</a>
+    </div>
+    <div id="calculator">
+      <h3>How long can you live without income?</h3>
+      <kingsmint-horizon question="reserve"></kingsmint-horizon>
+      <p><a class="button secondary" href="without-income/">An example, a video and common mistakes</a></p>
+    </div>
     <!-- questions: web/build.py -->
     <p class="more">You can work these out too:</p>
-    <p class="topics"><a href="work-if-you-want/">When will you work only if you want to?</a><a href="mortgage-interest/">How much of a mortgage payment is interest?</a><a href="holiday-savings/">How much should you save for a holiday?</a><a href="home-equity/">How much of your home is yours already?</a><a href="rent-profit/">How much of the rent is left for you?</a><a href="investment-return/">What do your investments earn in a year?</a></p>
+    <p class="topics"><a href="mortgage-interest/">How much of a mortgage payment is interest?</a><a href="holiday-savings/">How much should you save for a holiday?</a><a href="home-equity/">How much of your home is yours already?</a><a href="rent-profit/">How much of the rent is left for you?</a><a href="investment-return/">What do your investments earn in a year?</a></p>
     <!-- /questions -->
   </section>
 

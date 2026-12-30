@@ -18,7 +18,7 @@ share = "Poslať otázku ďalej"
 copied = "Odkaz je skopírovaný, môžeš ho vložiť do správy."
 platforms = "Appka je pre Mac, Windows a Linux, bez registrácie. V telefóne je v skúšobnej prevádzke."
 disclaimer = "Výpočet je odhad, nie investičná rada."
-footer = '<a href="../sukromie/">Súkromie</a> · <a href="../podmienky/">Podmienky</a> · <a href="../videa/">Videá</a> · <a href="../stara/">Pôvodná appka s Beancountom</a>'
+footer = '<a href="../sukromie/">Súkromie</a> · <a href="../podmienky/">Podmienky</a> · <a href="../videa/">Videá</a>'
 videos_card = { title = "Krátke videá k ďalším otázkam", card = "Výdavky, investície, nájom aj pôžička kamarátovi. Každé do 25 sekúnd.", action = "Pozrieť videá", film = "viac-nez-zvycajne" }
 
 [en]
@@ -39,5 +39,5 @@ share = "Send this question on"
 copied = "The link is copied, you can paste it into a message."
 platforms = "The app is for Mac, Windows and Linux, with no sign-up. The phone app is being tested."
 disclaimer = "The result is an estimate, not investment advice."
-footer = '<a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../videos/">Videos</a> · <a href="../old/">The first app, with Beancount</a>'
+footer = '<a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../videos/">Videos</a>'
 videos_card = { title = "Short videos for more questions", card = "Spending, investments, rent and money lent to a friend. Each under 25 seconds.", action = "See the videos", film = "viac-nez-zvycajne" }

@@ -7,7 +7,6 @@ function choose(tab) {
     t.tabIndex = t === tab ? 0 : -1;
   }
   panel.setAttribute('aria-labelledby', tab.id);
-  panel.querySelector('h3').textContent = tab.dataset.title;
   panel.querySelector('kingsmint-horizon').setAttribute('question', tab.dataset.question);
   panel.querySelector('a').href = tab.href;
 }

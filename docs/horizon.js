@@ -1,5 +1,5 @@
 // <kingsmint-horizon question="reserve"> and <kingsmint-horizon question="independence">: how long one's savings last without
-// an income, and from which year they are enough. The language is that of the page; nothing is sent or kept.
+// an income, and from which year they are enough. Another question later (the tabs of the main page) keeps the numbers. The language is that of the page; nothing is sent or kept.
 // The phone app has the same two charts: a change of the count there belongs here too.
 const assumed = { return: 6, inflation: 2.5, draw: 3.5, reserve: 6 }, last = 720, longest = 360;
 
@@ -51,6 +51,7 @@ const texts = {
     short: 'less than a month', months: n => `${n} ${n === 1 ? 'month' : 'months'}`, years: n => `${number('en', n)} ${n === 1 ? 'year' : 'years'}`,
     most: '30+ years', mo: 'mo.',
     note: (r, i) => `An estimate in today’s prices, not a promise. Of the money, 6 months of spending are in the bank, the rest is invested: ${r} a year at an inflation of ${i}. It does not count a pension.`,
+    draw: d => `The savings are enough when a year of spending is at most ${d} of what is invested.`,
   },
   sk: {
     have: 'Mám odložené', spend: 'Mesačne míňam', save: 'Mesačne odložím',
@@ -64,6 +65,7 @@ const texts = {
     years: n => `${number('sk', n)} ${n === 1 ? 'rok' : n % 1 ? 'roka' : n < 5 ? 'roky' : 'rokov'}`,
     most: '30+ rokov', mo: 'mes.',
     note: (r, i) => `Odhad v dnešných cenách, nie sľub. Výdavky na 6 mes. sú na účte, zvyšok je investovaný: ${r} ročne pri inflácii ${i}. Dôchodok nepočíta.`,
+    draw: d => `Úspory stačia, keď ročné výdavky sú najviac ${d} z investícií.`,
   },
 };
 const number = (lang, n) => new Intl.NumberFormat(lang).format(n);
@@ -113,22 +115,24 @@ const style = `
 `;
 
 if (globalThis.customElements) customElements.define('kingsmint-horizon', class extends HTMLElement {
-  connectedCallback() {
-    if (this.shadowRoot) return;
+  static observedAttributes = ['question'];
+  connectedCallback() { if (!this.shadowRoot) this.show(this.attachShadow({ mode: 'open' })); }
+  attributeChangedCallback() { if (this.shadowRoot) this.show(this.shadowRoot); }
+
+  show(root) {
     const lang = (this.closest('[lang]')?.lang ?? '').startsWith('sk') ? 'sk' : 'en', t = texts[lang];
     const later = this.getAttribute('question') === 'independence', currency = this.getAttribute('currency') ?? 'EUR';
     const money = new Intl.NumberFormat(lang, { style: 'currency', currency, maximumFractionDigits: 0 });
     const axis = new Intl.NumberFormat(lang, { style: 'currency', currency, notation: 'compact', maximumFractionDigits: 1, minimumFractionDigits: 0 });
     const percent = n => new Intl.NumberFormat(lang, { style: 'percent', maximumFractionDigits: 1 }).format(n / 100);
-    const values = { have: 15000, spend: 1800, ...(later && { save: 500 }) };
-    const root = this.attachShadow({ mode: 'open' });
+    const all = (this.values ??= { have: 15000, spend: 1800, save: 1000 }), { save, ...two } = all, values = later ? { ...all } : two;
     root.innerHTML = `<style>${style}</style><div class="box"><div role="status"><p class="question"></p><strong class="big"></strong><p class="small"></p></div>
       <div><svg role="img"></svg><p class="legend">${t.adds}</p></div>
       <div>${Object.keys(values).map(k => `<label><span class="row"><span>${t[k]}</span><b id="${k}"></b></span><input type="range" name="${k}" min="0" max="250" value="${place(k, values[k]) * 250}"></label>`).join('')}</div>
-      <p class="note">${t.note(percent(assumed.return), percent(assumed.inflation))}</p></div>`;
+      <p class="note">${t.note(percent(assumed.return), percent(assumed.inflation))}${later ? ` ${t.draw(percent(assumed.draw))}` : ''}</p></div>`;
     const $ = s => root.querySelector(s), svg = $('svg'), start = new Date();
     const year = m => new Date(start.getFullYear(), start.getMonth() + Math.floor(m), 1).getFullYear();
-    let touched = false, dragging = false, room = [0, 0];
+    let dragging = false, room = [0, 0];
 
     const draw = () => {
       const h = horizon(values, later ? null : 0), whole = h.lasts >= longest, never = later && h.free === null;
@@ -139,7 +143,7 @@ if (globalThis.customElements) customElements.define('kingsmint-horizon', class 
         : [t.enoughFrom, `${year(h.free)}`, t.in(Math.max(1, Math.round(h.free / 12)))];
       $('.question').textContent = question;
       $('.big').textContent = big;
-      $('.small').textContent = touched ? small : t.example;
+      $('.small').textContent = this.touched ? small : t.example;
       for (const k in values) {
         const text = money.format(values[k]);
         $('#' + k).textContent = text;
@@ -185,13 +189,15 @@ if (globalThis.customElements) customElements.define('kingsmint-horizon', class 
         + (gone !== null && gone <= right ? `<circle class="gone" cx="${x(gone)}" cy="${bottom}" r="6"/>` : '')
         + (free !== null ? `<path class="free" d="M${x(free)} ${bottom + 1}l6 8h-12z"/>` : '') + names.join('');
     };
-    root.addEventListener('input', e => {
-      touched = dragging = true;
-      values[e.target.name] = amount(e.target.name, e.target.value / 250);
+    const box = $('.box');
+    box.addEventListener('input', e => {
+      this.touched = dragging = true;
+      all[e.target.name] = values[e.target.name] = amount(e.target.name, e.target.value / 250);
       draw();
     });
-    root.addEventListener('change', () => { dragging = false; draw(); });
-    new ResizeObserver(draw).observe(svg);
+    box.addEventListener('change', () => { dragging = false; draw(); });
+    this.sizes?.disconnect();
+    (this.sizes = new ResizeObserver(draw)).observe(svg);
     draw();
   }
 });

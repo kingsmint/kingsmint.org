@@ -15,7 +15,7 @@ HERE = Path(__file__).parent
 DOCS = HERE.parent / "docs"
 SITE = "https://kingsmint.org/"
 LANGUAGES = ("en", "sk")
-ON_MAIN_PAGE = "reserve"  # its calculator is there, the others are links under it
+ON_MAIN_PAGE = ("reserve", "independence")  # the tabs of the calculator there, the others are links under it
 
 
 def pages() -> dict[Path, str]:
@@ -67,7 +67,7 @@ def pages() -> dict[Path, str]:
 
         main = DOCS / text["home"] / "index.html"
         names = list(questions)
-        block = others([n for n in names if n != ON_MAIN_PAGE], "")
+        block = others([n for n in names if n not in ON_MAIN_PAGE], "")
         before, rest = main.read_text("utf-8").split("    <!-- questions: web/build.py -->\n")
         after = rest.split("    <!-- /questions -->\n")[1]
         out[main] = f"{before}    <!-- questions: web/build.py -->\n{block}\n    <!-- /questions -->\n{after}"
